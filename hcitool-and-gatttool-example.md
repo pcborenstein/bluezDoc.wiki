@@ -49,17 +49,24 @@ Connection successful
 ```
 Use the command `characteristic` to see all the available characteristics we can read data from. We are also given the characteristic's properties. These are bit masked values that tell us read/write capabilities and permission requirements. To understand these values and become a BLE guru, you can read the [core specification](https://www.bluetooth.org/en-us/specification/adopted-specifications).
 
-Bluetooth characteristics have UUIDs (universal unique identifier) which describe the type of data. The 16-bit UUID of the SensorTag's accelerometer data is 0xAA11, and the bit-masked axis enable UUID is 0xAA12. Reading these characteristics shows that nothing is enabled initially
+Bluetooth characteristics have UUIDs (universal unique identifier) which describe the type of data. The 16-bit UUID of the SensorTag's accelerometer data is 0xAA11, and the bit-masked axis enable UUID is 0xAA12. These 16 bit UUIDs are embedded in TI's base UUID to for a 128 bit UUID. Reading these characteristics shows that nothing is enabled initially
 ```
-[BC:6A:29:AE:D8:12][LE]> char-read-uuid AA11
+[BC:6A:29:AE:D8:12][LE]> char-read-uuid f000aa11-0451-4000-b000-000000000000
 handle: 0x0030 	 value: 00 00 00 
-[BC:6A:29:AE:D8:12][LE]> char-read-uuid AA12
+[BC:6A:29:AE:D8:12][LE]> char-read-uuid f000aa12-0451-4000-b000-000000000000
 handle: 0x0034 	 value: 00
+```
+Alternatively, we can read characteristics by their handle.
+```
+[BC:6A:29:AE:D8:12][LE]> char-read-hnd 30
+Characteristic value/descriptor: 00 00 00 
+[BC:6A:29:AE:D8:12][LE]> char-read-hnd 34
+Characteristic value/descriptor: 00 
 ```
 Enable the axis and try reading again
 ```
 [BC:6A:29:AE:D8:12][LE]> char-write-cmd 34 07
-[BC:6A:29:AE:D8:12][LE]> char-read-uuid AA11
+[BC:6A:29:AE:D8:12][LE]> char-read-hnd 30
 handle: 0x0030 	 value: 00 f0 02 
 ```
 The accelerometer characteristic has the "notify" property which means it will notify us whenever the data changes. This is handy for low power applications where we what to know change has occurred without constantly requesting new data wirelessly. The SensorTag is configured to send notifications on a periodic basis. The notification enable will always be the characteristic directly following the data i.e. the data is at handle 30, the enable is at 31.
