@@ -11,7 +11,7 @@ Check to see if you already have bluez installed with 'dpkg -s bluez'. If you ge
 
 Hcitool
 ------
-After installing bluez, you should have a program called hcitool. Hcitool is capable of detecting and connecting to peripheral devices. HCI stands for Host Controller Interface. 
+After installing bluez, you should have a program called hcitool. Hcitool is a CLI tool capable of detecting and connecting to peripheral devices. HCI stands for Host Controller Interface. 
 Hit ths side button of the SensorTag to make it visible. Then use hcitool to find it
 ```
 peter:~/Documents$ sudo hcitool lescan
