@@ -17,7 +17,7 @@ Hit ths side button of the SensorTag to make it visible. Then use hcitool to fin
 peter:~/Documents$ sudo hcitool lescan
 BC:6A:29:AE:D8:12 SensorTag
 ```
-You can also check to see addtional information a device might be advertising
+You can also check to see addtional information a device might be advertising.
 ```
 peter:~/Documents$ sudo hcitool leinfo BC:6A:29:AE:D8:12
 Requesting information ...
@@ -26,7 +26,7 @@ Requesting information ...
 	Manufacturer: Texas Instruments Inc. (13)
 	Features: 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00
 ```
-You can connect to the device with hcitool, but there's no point. Gatttool will not recognize the connection when you launch the program. You can do it for giggles.
+You can connect to the device with hcitool.
 ```
 peter:~/Documents/blue/bluezDoc.wiki$ sudo hcitool lecc BC:6A:29:AE:D8:12
 Connection handle 64
