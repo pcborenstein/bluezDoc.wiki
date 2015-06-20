@@ -26,10 +26,14 @@ Requesting information ...
 	Manufacturer: Texas Instruments Inc. (13)
 	Features: 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00
 ```
-You can connect to the device with hcitool.
+You can connect to the device with hcitool,
 ```
 peter:~/Documents/blue/bluezDoc.wiki$ sudo hcitool lecc BC:6A:29:AE:D8:12
 Connection handle 64
+```
+and disconnect.
+```
+peter:~/Documents/blue/bluezDoc.wiki$ sudo hcitool ledc 64
 ```
 
 Gatttool
