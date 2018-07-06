@@ -38,7 +38,7 @@ peter:~/Documents/blue/bluezDoc.wiki$ sudo hcitool ledc 64
 
 Gatttool
 ------
-We can discover, read, and write characteristics with gatttool. Gatt stands for Generic Attribute Profile. If you ever here anyone say "GATT profile", be sure to smugly chuckle and and point out how redundant their acronym use is.
+We can discover, read, and write characteristics with gatttool. GATT stands for Generic Attribute and defines a data structure for organizing characteristics and attributes.
 Launch gatttool in interactive mode.
 ```
 peter:~/Documents$ gatttool -I
